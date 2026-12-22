@@ -199,8 +199,7 @@ st.divider()
 st.title("Research & Development Evidence")
 
 st.caption(
-    "Experiment records, model results, da
-    ta quality, "
+    "Experiment records, model results, data quality, "
     "robustness and deployment evidence."
 )
 
