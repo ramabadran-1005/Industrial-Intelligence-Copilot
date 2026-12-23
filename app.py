@@ -65,7 +65,7 @@ confusion_data = pd.DataFrame(
     columns=["Predicted Normal", "Predicted Abnormal"]
 )
 
-st.dataframe(confusion_data, use_container_width=True)
+st.dataframe(confusion_data, width="stretch")
 
 st.caption(
     "Evaluation uses synthetic scenario labels. "
@@ -129,14 +129,14 @@ fig.update_layout(
     template="plotly_dark"
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # Statistics
 st.subheader("Sensor statistics")
 
 st.dataframe(
     calculate_sensor_statistics(df),
-    use_container_width=True
+    width="stretch"
 )
 
 # Anomaly table
@@ -148,7 +148,7 @@ st.write(f"Detected {len(alerts)} threshold alerts.")
 
 st.dataframe(
     alerts.tail(20),
-    use_container_width=True
+    width="stretch"
 )
 
 # Assistant
@@ -224,13 +224,26 @@ with tab_data:
     st.write("Missing values")
     st.dataframe(
         df.isnull().sum().rename("missing_values").to_frame(),
-        use_container_width=True
+        width="stretch"
     )
 
-    st.write("Descriptive statistics")
+    st.write("Numeric descriptive statistics")
+    numeric_columns = df.select_dtypes(include="number")
     st.dataframe(
-        df.describe(include="all"),
-        use_container_width=True
+        numeric_columns.describe(),
+        width="stretch"
+    )
+
+    st.write("Timestamp coverage")
+    st.write(
+        f"Start: {df['timestamp'].min()} | "
+        f"End: {df['timestamp'].max()}"
+    )
+
+    st.write("Operating scenario distribution")
+    st.dataframe(
+        df["scenario"].value_counts().rename("observations"),
+        width="stretch"
     )
 
 
@@ -242,7 +255,7 @@ with tab_models:
     if experiments:
         st.dataframe(
             pd.DataFrame(experiments),
-            use_container_width=True
+            width="stretch"
         )
 
         experiment_ids = [
@@ -269,13 +282,13 @@ with tab_models:
             st.write("Recorded metrics")
             st.dataframe(
                 pd.DataFrame(details["metrics"]),
-                use_container_width=True
+                width="stretch"
             )
 
             st.write("Artifacts")
             st.dataframe(
                 pd.DataFrame(details["artifacts"]),
-                use_container_width=True
+                width="stretch"
             )
 
             st.write("Conclusion")
