@@ -26,3 +26,7 @@ results/*
 
 *.log
 .ipynb_checkpoints/
+
+# Local backups
+backups/
+industrial-intelligence-copilot-cloud-migration-*.tar.gz
